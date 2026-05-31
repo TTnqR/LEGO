@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEGO Speed Champions — Premium Collection</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-brick"></span>
+        <span class="loader-brick"></span>
+        <span class="loader-brick"></span>
+      </div>
+      <p class="loader-text">SPEED CHAMPIONS</p>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" data-section="hero">
+        <span class="logo-icon">⬛</span>
+        <span class="logo-text">SPEED<em>CHAMPIONS</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active" data-section="hero">Ana Sayfa</a></li>
+        <li><a href="#collection" class="nav-link" data-section="collection">Koleksiyon</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">Hakkında</a></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="mobileMenu">
+      <a href="#hero" class="nav-mobile-link">Ana Sayfa</a>
+      <a href="#collection" class="nav-mobile-link">Koleksiyon</a>
+      <a href="#about" class="nav-mobile-link">Hakkında</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge">LEGO® Official Collection</span>
+      <h1 class="hero-title">
+        <span class="title-line" data-delay="0">SPEED</span>
+        <span class="title-line accent" data-delay="100">CHAMPIONS</span>
+        <span class="title-line" data-delay="200">KOLEKSİYON</span>
+      </h1>
+      <p class="hero-sub">Dünyanın en ikonik yarış arabalarını LEGO tuğlaları ile keşfet. Her set, gerçek bir şaheser.</p>
+      <div class="hero-cta">
+        <a href="#collection" class="btn-primary">Koleksiyonu Keşfet</a>
+        <a href="#about" class="btn-ghost">Daha Fazla Bilgi</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-count="76">0</span><span class="stat-label">Set</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-count="2015">0</span><span class="stat-label">Başlangıç Yılı</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-count="12">0</span><span class="stat-label">Marka</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Aşağı Kaydır</span>
+      <span class="scroll-arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section id="collection">
+    <div class="section-header">
+      <span class="section-tag">// KOLEKSİYON</span>
+      <h2 class="section-title">Tüm Setler</h2>
+      <p class="section-sub">76 farklı set arasından favoritini bul ve detaylı bilgilere ulaş.</p>
+    </div>
+
+    <div class="controls-wrap">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Set adı veya numarası ile ara..." autocomplete="off" />
+        <button class="search-clear" id="searchClear" aria-label="Temizle">✕</button>
+      </div>
+      <div class="filters" id="filterBar">
+        <button class="filter-btn active" data-filter="all">Tümü</button>
+        <button class="filter-btn" data-filter="Ferrari">Ferrari</button>
+        <button class="filter-btn" data-filter="McLaren">McLaren</button>
+        <button class="filter-btn" data-filter="Porsche">Porsche</button>
+        <button class="filter-btn" data-filter="Mercedes-AMG">Mercedes-AMG</button>
+        <button class="filter-btn" data-filter="Lamborghini">Lamborghini</button>
+        <button class="filter-btn" data-filter="Bugatti">Bugatti</button>
+        <button class="filter-btn" data-filter="Diğer">Diğer</button>
+      </div>
+    </div>
+
+    <div class="results-info" id="resultsInfo">
+      <span id="resultsCount">20 set gösteriliyor</span>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <div class="empty-state" id="emptyState">
+      <span class="empty-icon">🔍</span>
+      <p>Arama kriterlerine uygun set bulunamadı.</p>
+      <button class="btn-ghost" id="resetSearch">Filtreleri Sıfırla</button>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-container">
+      <div class="about-text reveal">
+        <span class="section-tag">// HAKKINDA</span>
+        <h2 class="section-title">Speed Champions Nedir?</h2>
+        <p>LEGO Speed Champions, 2015 yılında piyasaya çıkan ve dünyanın en ünlü otomobil markalarını LEGO tuğlaları ile hayata geçiren özel bir seridir.</p>
+        <p>Ferrari, McLaren, Porsche, Mercedes-AMG, Lamborghini ve daha pek çok ikonik markanın en prestijli modellerini bu seride bulabilirsiniz. Her set, gerçek araçların özgün tasarımını yansıtacak şekilde özenle tasarlanmıştır.</p>
+        <p>Koleksiyonculuk, maket yapımı ve otomobil tutkusu bir arada — Speed Champions her yaştan LEGO sevgilisi için mükemmel bir deneyim sunar.</p>
+        <div class="about-badges">
+          <span class="badge">🏆 2015'ten Beri</span>
+          <span class="badge">🚗 Lisanslı Markalar</span>
+          <span class="badge">🧱 200–600 Parça</span>
+          <span class="badge">🌍 Dünya Genelinde</span>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-card-stack">
+          <div class="about-card ac1">
+            <span class="ac-num">76915</span>
+            <span class="ac-name">Ferrari 499P</span>
+            <span class="ac-year">2023</span>
+          </div>
+          <div class="about-card ac2">
+            <span class="ac-num">76918</span>
+            <span class="ac-name">McLaren Solus GT</span>
+            <span class="ac-year">2023</span>
+          </div>
+          <div class="about-card ac3">
+            <span class="ac-num">76916</span>
+            <span class="ac-name">Porsche 963</span>
+            <span class="ac-year">2023</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">⬛</span>
+        <span class="logo-text">SPEED<em>CHAMPIONS</em></span>
+      </div>
+      <p class="footer-note">Bu site resmi LEGO® web sitesi değildir. LEGO, isim ve logo LEGO Group'a ait tescilli markalardır. Bu site hayran yapımı bir koleksiyon rehberidir.</p>
+      <p class="footer-copy">© 2024 Speed Champions Rehberi</p>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" id="modalClose" aria-label="Kapat">✕</button>
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" />
+        <span class="modal-brand-badge" id="modalBrand"></span>
+      </div>
+      <div class="modal-info">
+        <div class="modal-meta">
+          <span class="modal-set-num" id="modalSetNum"></span>
+          <span class="modal-year" id="modalYear"></span>
+        </div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-details">
+          <div class="modal-detail-row">
+            <span class="detail-label">Marka</span>
+            <span class="detail-val" id="modalBrandDetail"></span>
+          </div>
+          <div class="modal-detail-row">
+            <span class="detail-label">Parça Sayısı</span>
+            <span class="detail-val" id="modalPieces"></span>
+          </div>
+          <div class="modal-detail-row">
+            <span class="detail-label">Yıl</span>
+            <span class="detail-val" id="modalYearDetail"></span>
+          </div>
+          <div class="modal-detail-row">
+            <span class="detail-label">Set No</span>
+            <span class="detail-val" id="modalSetDetail"></span>
+          </div>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <a class="btn-primary modal-cta" id="modalCTA" href="https://www.lego.com/tr-tr/themes/speed-champions" target="_blank" rel="noopener">LEGO'da İncele ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
